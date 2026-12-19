@@ -1,1 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ajinkya Pawar — Mechanical Engineering portfolio featuring projects, technical skills and industrial experience.">
+  <meta name="theme-color" content="#101d35">
+  <title>Ajinkya Pawar | Mechanical Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --navy: #101d35;
+      --navy-2: #172945;
+      --blue: #2563eb;
+      --blue-soft: #eaf1ff;
+      --orange: #f28c28;
+      --ink: #172338;
+      --muted: #64748b;
+      --paper: #f5f7fb;
+      --white: #ffffff;
+      --line: #dce4ef;
+      --shadow: 0 18px 50px rgba(16, 29, 53, .09);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: "DM Sans", Arial, sans-serif; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1120px, 90%); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; background: rgba(16,29,53,.96);
+      color: var(--white); border-bottom: 1px solid rgba(255,255,255,.1);
+      backdrop-filter: blur(14px);
+    }
+    nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font: 800 1.2rem "Manrope", sans-serif; letter-spacing: .08em; }
+    .logo span { color: #7fb0ff; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 22px; color: #d4deed; font-size: .91rem; }
+    .navlinks a { transition: color .2s ease; }
+    .navlinks a:hover, .navlinks a:focus-visible { color: #9fc2ff; }
+    .hero {
+      position: relative; overflow: hidden; padding: 92px 0 82px;
+      color: var(--white); background:
+        radial-gradient(circle at 82% 18%, rgba(37,99,235,.28), transparent 28%),
+        linear-gradient(125deg, var(--navy), #1a3154 72%, #203e68);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 58px; align-items: center; }
+    .eyebrow { color: var(--blue); font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; }
+    .hero .eyebrow { color: #a9c8ff; }
+    h1, h2, h3 { font-family: "Manrope", "DM Sans", sans-serif; line-height: 1.2; }
+    h1 { max-width: 760px; margin: 14px 0 20px; font-size: clamp(2.7rem, 6vw, 5rem); letter-spacing: -.055em; }
+    h1 span { color: #9fc2ff; }
+    .lead { max-width: 680px; color: #d2dced; font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 11px 18px; border-radius: 10px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,.32); transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #fff; background: var(--blue); border-color: var(--blue); }
+    .hero .btn-primary { background: #3b82f6; border-color: #3b82f6; }
+    .btn-outline { color: inherit; }
+    .location-note { color: #b9c8dd; font-size: .9rem; margin-top: 22px; }
+    .hero-card {
+      padding: 24px; border: 1px solid rgba(255,255,255,.16); border-radius: 22px;
+      background: rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(0,0,0,.18);
+      backdrop-filter: blur(8px);
+    }
+    .engineering-art {
+      min-height: 180px; display: grid; place-items: center; margin-bottom: 18px;
+      border-radius: 16px; overflow: hidden;
+      background: radial-gradient(circle, rgba(125,174,255,.24), transparent 58%), rgba(5,16,34,.34);
+    }
+    .engineering-art svg { width: min(190px, 70%); height: auto; }
+    .quick-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { padding: 13px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); }
+    .stat strong { display: block; font: 800 1.18rem "Manrope", sans-serif; color: #fff; }
+    .stat small { color: #c4d1e4; font-size: .78rem; }
+    section { padding: 76px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { margin: 7px 0 8px; font-size: clamp(1.8rem, 4vw, 2.55rem); color: var(--navy); letter-spacing: -.035em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .card {
+      padding: 24px; background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: 0 6px 24px rgba(16,29,53,.035);
+    }
+    .card p { color: var(--muted); margin: 9px 0; }
+    .card h3 { margin: 7px 0 10px; color: var(--navy); font-size: 1.12rem; }
+    .about-card p:first-child { margin-top: 0; }
+    .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill {
+      padding: 17px; border: 1px solid var(--line); border-radius: 14px;
+      background: #fff; font-weight: 700; color: var(--navy);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .skill:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .skill small { display: block; margin-top: 4px; color: var(--muted); font-weight: 400; font-size: .83rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card { position: relative; overflow: hidden; }
+    .project-card.featured { grid-column: 1 / -1; border-top: 4px solid var(--blue); }
+    .project-label { color: var(--blue); font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    .project-card ul, .experience-card ul { padding-left: 20px; color: var(--muted); }
+    .project-card li, .experience-card li { margin: 6px 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag { padding: 5px 10px; border-radius: 999px; color: #244b91; background: var(--blue-soft); font-size: .78rem; font-weight: 700; }
+    .model-card { margin-bottom: 22px; }
+    model-viewer {
+      width: 100%; height: 420px; margin-top: 18px; border-radius: 14px;
+      background: linear-gradient(145deg, #edf3fc, #dce7f6);
+      --poster-color: transparent;
+    }
+    .asset-note { font-size: .83rem; color: var(--muted); }
+    .timeline { display: grid; gap: 20px; }
+    .timeline-item { border-left: 3px solid var(--blue); padding: 2px 0 4px 20px; }
+    .timeline-meta { color: var(--blue); font-size: .85rem; font-weight: 800; }
+    .internship-photo { width: 100%; max-width: 520px; max-height: 330px; object-fit: cover; border-radius: 12px; margin: 16px 0; border: 1px solid var(--line); }
+    .education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .contact-panel {
+      display: flex; align-items: center; justify-content: space-between; gap: 28px;
+      padding: 34px; color: #fff; border-radius: 22px;
+      background: linear-gradient(125deg, var(--navy), #203e68);
+      box-shadow: var(--shadow);
+    }
+    .contact-panel h2 { margin: 8px 0; font-size: clamp(1.7rem, 4vw, 2.3rem); }
+    .contact-panel p { max-width: 680px; color: #d1dced; }
+    .contact-links { display: grid; gap: 7px; overflow-wrap: anywhere; }
+    .contact-links a { color: #b8d1ff; text-decoration: underline; text-underline-offset: 3px; }
+    footer { padding: 24px 0; color: #738198; font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-card { max-width: 540px; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .navlinks { gap: 13px; }
+    }
+    @media (max-width: 600px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 10px; }
+      .navlinks { font-size: .82rem; gap: 10px 15px; }
+      .hero { padding: 64px 0; }
+      section { padding: 58px 0; }
+      .project-grid, .education-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: auto; }
+      .skill-grid { gap: 10px; }
+      .skill { padding: 14px; }
+      .contact-panel { padding: 24px; align-items: flex-start; flex-direction: column; }
+      model-viewer { height: 320px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="logo" href="#home">AJINKYA<span>.</span></a>
+        <div class="navlinks">
+          <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+          <a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
 
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Mechanical Engineering · Graduate Portfolio</div>
+          <h1>Hi, I'm <span>Ajinkya Pawar.</span></h1>
+          <p class="lead">A final-year Mechanical Engineering student interested in manufacturing, production, quality, and mechanical design. I enjoy understanding how engineering concepts become practical, useful machines.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">Explore my projects <span aria-hidden="true">↘</span></a>
+            <a class="btn btn-outline" href="#contact">Contact me</a>
+          </div>
+          <p class="location-note">Nashik, Maharashtra, India · Expected graduation: 2027</p>
+        </div>
+        <aside class="hero-card" aria-label="Portfolio highlights">
+          <div class="engineering-art">
+            <svg viewBox="0 0 220 220" role="img" aria-label="Stylized mechanical gear illustration">
+              <defs>
+                <linearGradient id="gearGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#b9d4ff"/><stop offset="1" stop-color="#4388ef"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(110 110)" fill="url(#gearGradient)" stroke="#d8e8ff" stroke-width="2">
+                <path d="M-15-91H15L21-72 37-65 54-75 75-54 65-37 72-21 91-15V15L72 21 65 37 75 54 54 75 37 65 21 72 15 91H-15L-21 72-37 65-54 75-75 54-65 37-72 21-91 15V-15L-72-21-65-37-75-54-54-75-37-65-21-72Z"/>
+                <circle r="48" fill="#172945"/><circle r="25" fill="none" stroke="#9fc2ff" stroke-width="10"/>
+                <circle r="7" fill="#f28c28" stroke="none"/>
+              </g>
+            </svg>
+          </div>
+          <div class="quick-stats">
+            <div class="stat"><strong>6.91</strong><small>Aggregate CGPA · first 6 semesters</small></div>
+            <div class="stat"><strong>15 days</strong><small>Industrial internship</small></div>
+            <div class="stat"><strong>CAD</strong><small>Design tools</small></div>
+            <div class="stat"><strong>EV</strong><small>Learning area</small></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Introduction</div><h2>About me</h2><p>Practical learning, engineering fundamentals, and a willingness to improve.</p></div>
+        <div class="card about-card">
+          <p>I'm pursuing a Bachelor of Engineering in Mechanical Engineering at Karmaveer Baburao Ganpatrao Thakare College of Engineering (KBTCOE), Nashik, affiliated with Savitribai Phule Pune University.</p>
+          <p>My interests include production and quality processes, CAD-based mechanical design, manufacturing systems, and electric-vehicle technology. During my industrial internship, I observed production, quality, storage, and design activities and learned about processes including spot/resistance welding, hydraulic presses, and mechanical presses.</p>
+          <p>I am looking for an opportunity to learn from an engineering team and contribute with a responsible, hands-on approach.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Capabilities</div><h2>Technical skills</h2><p>Skills and knowledge relevant to entry-level mechanical engineering roles.</p></div>
+        <div class="skill-grid">
+          <div class="skill">AutoCAD<small>2D drafting and drawings</small></div>
+          <div class="skill">SolidWorks<small>3D modelling fundamentals</small></div>
+          <div class="skill">Creo<small>CAD tool</small></div>
+          <div class="skill">ANSYS<small>Simulation tool</small></div>
+          <div class="skill">Manufacturing<small>Process awareness</small></div>
+          <div class="skill">Quality<small>Inspection and process awareness</small></div>
+          <div class="skill">EV technology<small>Electric and hybrid vehicles</small></div>
+          <div class="skill">Engineering design<small>Problem solving and concept development</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Applied engineering</div><h2>Selected projects</h2><p>Project work demonstrating design thinking and practical problem-solving.</p></div>
+
+        <div class="card model-card">
+          <div class="project-label">SolidWorks · 3D CAD model</div>
+          <h3>My 3D part design</h3>
+          <p>Interactive 3D model created using SolidWorks. Rotate and zoom to explore the design.</p>
+          <model-viewer src="./my-design.glb" alt="Interactive SolidWorks 3D part model" camera-controls auto-rotate shadow-intensity="1" exposure="1" loading="lazy">
+            <div slot="poster" class="asset-note">The 3D model will appear here when <strong>my-design.glb</strong> is uploaded to the same folder as this HTML file.</div>
+          </model-viewer>
+          <p class="asset-note">Required asset: keep <strong>my-design.glb</strong> in the same folder as this HTML file.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="card project-card featured">
+            <div class="project-label">Final-year project · In development</div>
+            <h3>Design and Development of a Tractor-Mounted PTO-Driven Grape Root-Removal Machine</h3>
+            <p>Developing a tractor-mounted, PTO-driven machine for removing grapevine roots and stumps from agricultural fields. The proposed design uses a rotating ring assembly and two opposing conical gripping/cutting blades to grip and remove grapevine roots.</p>
+            <p>Power is transmitted from the tractor PTO through a gearbox to rotate the cutter assembly, while a separate hydraulic mechanism supports blade operation and lifting. The design focuses on effective root removal, suitable tractor mounting, adequate vertical clearance, simple construction, and cost-effective fabrication. The project aims to reduce manual effort and improve efficiency in agricultural root-removal operations.</p>
+            <div class="tags"><span class="tag">PTO mechanism</span><span class="tag">Gearbox</span><span class="tag">Hydraulics</span><span class="tag">Mechanical design</span></div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-label">Second-year project</div>
+            <h3>Automatic Car Speed Detector</h3>
+            <ul>
+              <li>Designed and developed a vehicle speed-detection prototype using an Arduino microcontroller and IR sensors.</li>
+              <li>Used 10 cm spacing between two sensors to detect vehicle movement and measure the time interval.</li>
+              <li>Applied the distance-time principle to calculate vehicle speed and displayed the result on an LCD.</li>
+              <li>Integrated sensor inputs, microcontroller-based processing, and LCD output into a functional prototype.</li>
+              <li>Gained hands-on experience in automation, sensor interfacing, speed measurement, and hardware integration.</li>
+            </ul>
+            <div class="tags"><span class="tag">Arduino</span><span class="tag">IR sensors</span><span class="tag">Automation</span></div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-label">First-year project</div>
+            <h3>Automatic Street Light</h3>
+            <p>First-year project exploring automatic lighting control.</p>
+            <p class="asset-note">Add the actual components, control method, and operating principle before using this project as a technical portfolio highlight.</p>
+            <div class="tags"><span class="tag">Automation</span><span class="tag">Basic electronics</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Industry exposure</div><h2>Internship experience</h2><p>Learning from a real manufacturing environment.</p></div>
+        <div class="card experience-card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-meta">15-day industrial internship</div>
+              <h3>Mungi Engineers Private Limited, Nashik</h3>
+              <img class="internship-photo" src="./WhatsApp%20Image%202026-10-23%20at%208.06.29%20PM.jpeg" alt="Industrial internship at Mungi Engineers" loading="lazy">
+              <ul>
+                <li>Gained industrial exposure to automotive manufacturing processes, including welding, clinching, robotic spot welding, CO₂ welding, and press-shop operations.</li>
+                <li>Studied IT and non-IT welding guns and their applications in automotive body manufacturing.</li>
+                <li>Learned about three major manufacturing lines: Bolero Door Line, H2-01 Line, and Cargo Line.</li>
+                <li>Studied three angle-clinching methods used for joining sheet-metal components.</li>
+                <li>Observed robotic spot-welding operations involving 14 industrial robots used in automotive body-component manufacturing.</li>
+                <li>Gained exposure to the production of 30 different body components for the Mahindra SUV300 vehicle.</li>
+                <li>Studied 23 press machines, comprising 20 mechanical presses and 3 hydraulic presses, used for sheet-metal forming operations.</li>
+                <li>Developed an understanding of welding technology, sheet-metal joining, industrial robotics, press-shop equipment, and automotive production workflows.</li>
+              </ul>
+              <p><strong>Key skills:</strong> Automotive manufacturing, welding technology, IT and non-IT welding guns, robotic spot welding, clinching, CO₂ welding, mechanical presses, hydraulic presses, and sheet-metal manufacturing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Academic background</div><h2>Education & certifications</h2></div>
+        <div class="education-grid">
+          <div class="card"><h3>B.E. Mechanical Engineering</h3><p>Karmaveer Baburao Ganpatrao Thakare College of Engineering (KBTCOE), Nashik</p><p>SPPU · 2023–2027</p><p><strong>Aggregate CGPA:</strong> 6.91 (first six semesters)</p></div>
+          <div class="card"><h3>Higher Secondary Certificate (HSC)</h3><p>R. B. G. Arts, Science and Commerce College, Dahivad, Deola</p><p><strong>Percentage:</strong> 61.17%</p><p><strong>Years:</strong> 2021–2023</p></div>
+          <div class="card"><h3>Secondary School Certificate (SSC)</h3><p>Dr. N. K. Gaikwad Vidyalaya, Uswad, Chandwad</p><p><strong>Percentage:</strong> 76.40%</p><p><strong>Years:</strong> 2019–2021</p></div>
+          <div class="card"><h3>Certifications & learning</h3><p>Agile Project Management — HP LIFE</p><p>AutoCAD Essentials for Complete Beginners — Coursera</p><p>Introduction to Electric and Hybrid Electric Vehicles — TCS iON</p><p>Manufacturing Systems course — Sourcecat (confirm the exact certificate title)</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow" style="color:#a9c8ff">Let's connect</div>
+            <h2>Open to learning and opportunities.</h2>
+            <p>I'm interested in entry-level opportunities in mechanical design, manufacturing, production, and quality. Feel free to connect regarding internships or graduate roles.</p>
+            <div class="contact-links">
+              <div><strong>Email:</strong> <a href="mailto:ajinkyapawar0805@gmail.com">ajinkyapawar0805@gmail.com</a></div>
+              <div><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/ajinkya-pawar-9b6406376" target="_blank" rel="noopener noreferrer">linkedin.com/in/ajinkya-pawar-9b6406376</a></div>
+              <div><strong>Resume:</strong> <span>Add a link to your latest PDF resume</span></div>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>© 2026 Ajinkya Pawar · Mechanical Engineering Portfolio</span><span>Built for placement opportunities</span></div>
+  </footer>
+</body>
+</html>
